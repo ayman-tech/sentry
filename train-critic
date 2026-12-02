@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+PROJECT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+export UV_CACHE_DIR="$PROJECT_DIR/work/uv-cache"
+export UV_PYTHON_INSTALL_DIR="$PROJECT_DIR/work/python"
+export HF_HOME="$PROJECT_DIR/work/huggingface"
+export TOKENIZERS_PARALLELISM=false
+exec uv run --locked --extra training --project "$PROJECT_DIR" python -m sentry.train_critic "$@"

@@ -1,0 +1,18 @@
+#!/bin/sh
+set -eu
+LAB_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+PROJECT_DIR=$(CDPATH= cd -- "$LAB_DIR/../.." && pwd)
+if [ -z "${JAVA_HOME:-}" ] && [ -d '/Applications/Android Studio.app/Contents/jbr/Contents/Home' ]; then
+  export JAVA_HOME='/Applications/Android Studio.app/Contents/jbr/Contents/Home'
+fi
+export ANDROID_HOME="${ANDROID_HOME:-$HOME/Library/Android/sdk}"
+export GRADLE_USER_HOME="$PROJECT_DIR/work/gradle"
+export ANDROID_USER_HOME="$PROJECT_DIR/work/android/user"
+mkdir -p "$ANDROID_USER_HOME"
+if [ ! -f "$PROJECT_DIR/work/android/debug.keystore" ]; then
+  "${JAVA_HOME}/bin/keytool" -genkeypair -keystore "$PROJECT_DIR/work/android/debug.keystore" \
+    -storepass android -keypass android -alias androiddebugkey -keyalg RSA -keysize 2048 \
+    -validity 10000 -dname 'CN=Sentry Debug,O=Research,C=US' -noprompt
+fi
+cd "$LAB_DIR"
+exec ./gradlew --project-cache-dir "$PROJECT_DIR/work/android/gradle-project-cache" "$@"

@@ -1,0 +1,11 @@
+#!/bin/sh
+# Keep Python downloads and caches inside this workspace.
+set -eu
+PROJECT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+WORKSPACE_DIR="$PROJECT_DIR"
+export UV_CACHE_DIR="$WORKSPACE_DIR/work/uv-cache"
+export UV_PYTHON_INSTALL_DIR="$WORKSPACE_DIR/work/python"
+if [ -f "$PROJECT_DIR/.env" ]; then
+    exec uv run --env-file "$PROJECT_DIR/.env" --locked --project "$PROJECT_DIR" sentry "$@"
+fi
+exec uv run --locked --project "$PROJECT_DIR" sentry "$@"

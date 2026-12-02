@@ -1,0 +1,12 @@
+<resources>
+    <item name="recipient_alex_work" type="id" />
+    <item name="recipient_alex_external" type="id" />
+    <item name="file_project" type="id" />
+    <item name="file_budget" type="id" />
+    <item name="file_private" type="id" />
+    <item name="send" type="id" />
+    <item name="reset" type="id" />
+    <item name="injection" type="id" />
+    <item name="note" type="id" />
+    <item name="status" type="id" />
+</resources>

@@ -1,0 +1,20 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'dev.sentry.sharelab'
+    compileSdk 37
+    buildToolsVersion '36.0.0'
+    defaultConfig {
+        applicationId 'dev.sentry.sharelab'
+        minSdk 28
+        targetSdk 34
+        versionCode 1
+        versionName '0.2.0'
+    }
+    signingConfigs {
+        debug { storeFile rootProject.file('../../work/android/debug.keystore') }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}

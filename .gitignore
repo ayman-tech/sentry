@@ -1,0 +1,33 @@
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.pyc
+
+# Local credentials
+.env
+.env.*
+!.env.example
+
+# Generated data, caches and reports
+work/
+outputs/
+
+# Android Studio and build artifacts
+android/**/build/
+android/**/.gradle/
+android/**/.idea/
+android/**/local.properties
+
+# Colab training artifacts (keep notebooks and the input dataset)
+train/*-results/
+train/*-results-*/
+train/*-results.zip
+train/*-results-*.zip
+train/**/*.safetensors
+train/**/checkpoints/
+.ipynb_checkpoints/
+
+# macOS
+.DS_Store
